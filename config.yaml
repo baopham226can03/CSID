@@ -1,0 +1,54 @@
+# Example Configuration for CSID Training
+
+# Dataset Configuration
+dataset: "politifact"  # Options: politifact, gossipcop, lun
+
+# Model Configuration
+model:
+  name: "CSID"
+  backbone: "roberta-base"
+  proj_dim: 128
+  dropout: 0.5
+  n_classes: 4
+
+# Training Configuration
+training:
+  batch_size: 4
+  n_epochs: 5
+  learning_rate: 2e-5
+  max_len: 512
+  warmup_ratio: 0.1
+  gradient_clip: 1.0
+
+# Loss Weights
+loss_weights:
+  contrastive: 0.3      # α in paper
+  attribute: 0.3        # β in paper  
+  style_align: 0.5      # γ in paper
+  augmentation: 0.5     # λaug in paper
+
+# Contrastive Learning
+contrastive:
+  temperature: 0.1
+  hard_negatives: 3
+
+# Optimizer
+optimizer:
+  type: "AdamW"
+  betas: [0.9, 0.999]
+  weight_decay: 0.01
+
+# Paths
+paths:
+  data_dir: "data/"
+  checkpoint_dir: "checkpoints/"
+  log_dir: "logs/"
+
+# Hardware
+device: "cuda"  # Options: cuda, cpu
+num_workers: 5
+pin_memory: true
+
+# Reproducibility
+seed: 0
+deterministic: true

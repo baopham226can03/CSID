@@ -1,0 +1,70 @@
+# Files and directories to exclude from version control and submission
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyTorch
+*.pth
+*.pt
+
+# Model checkpoints (too large for submission)
+checkpoints/*.m
+checkpoints/*.pt
+checkpoints/*.pth
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Data files (not included in submission)
+data/news_articles/*.pkl
+data/reframings/*.pkl
+data/adversarial_test/*.pkl
+data/veracity_attributions/*.pkl
+
+# Keep directory structure
+!data/news_articles/.gitkeep
+!data/reframings/.gitkeep
+!data/adversarial_test/.gitkeep
+!data/veracity_attributions/.gitkeep
